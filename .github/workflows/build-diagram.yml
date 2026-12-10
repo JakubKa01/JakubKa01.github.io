@@ -16,7 +16,7 @@ jobs:
 
       - uses: xu-cheng/latex-action@v3
         with:
-          root_file: diagram.tex
+          root_file: graph.tex
           working_directory: diagrams
           extra_system_packages: poppler-utils
           post_compile: "mkdir -p ../images && pdftocairo -svg diagram.pdf ../images/diagram.svg"
