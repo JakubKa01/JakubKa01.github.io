@@ -1,0 +1,30 @@
+name: Build diagram
+on:
+  push:
+    paths:
+      - 'diagrams/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: diagram.tex
+          working_directory: diagrams
+          extra_system_packages: poppler-utils
+          post_compile: "mkdir -p ../images && pdftocairo -svg diagram.pdf ../images/diagram.svg"
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add images/diagram.svg
+          git commit -m "Update diagram" || echo "No changes"
+          git push
