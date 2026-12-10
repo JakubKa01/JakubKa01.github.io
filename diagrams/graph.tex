@@ -1,0 +1,26 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz-cd}
+\begin{document}
+\begin{tikzcd}
+	Y && {Y \oplus Y'} && {Y'} \\
+	\\
+	Z && {Z \oplus Z'} && Z \\
+	\\
+	&& C
+	\arrow["{i_Y}", from=1-1, to=1-3]
+	\arrow["v", from=1-1, to=3-1]
+	\arrow["{[v,0]}"{description}, from=1-1, to=3-3]
+	\arrow["{v \oplus v'}"{description}, from=1-3, to=3-3]
+	\arrow["{i_{Y'}}"', from=1-5, to=1-3]
+	\arrow["{[0,v']}"{description}, from=1-5, to=3-3]
+	\arrow["{v'}"', from=1-5, to=3-5]
+	\arrow["{i_Z}"', from=3-1, to=3-3]
+	\arrow["\zeta"', curve={height=12pt}, from=3-1, to=5-3]
+	\arrow["{\pi_Z}"', shift right=3, from=3-3, to=3-1]
+	\arrow["{\pi_{Z'}}", shift left=3, from=3-3, to=3-5]
+	\arrow["{(\zeta, \zeta')}"{description}, from=3-3, to=5-3]
+	\arrow["{i_{Z'}}", from=3-5, to=3-3]
+	\arrow["{\zeta '}", curve={height=-12pt}, from=3-5, to=5-3]
+\end{tikzcd}
+\end{document}
