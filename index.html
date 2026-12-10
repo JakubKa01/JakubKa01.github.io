@@ -36,8 +36,9 @@ header.nav{display:flex;gap:24px;justify-content:space-between;align-items:cente
 .hero h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
 .hero p.lead{max-width:34em;color:var(--muted);margin:0 0 32px}
 .formula{font-size:1.5rem;background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:16px 24px;display:inline-block;box-shadow:6px 6px 0 var(--accent);max-width:100%;overflow-x:auto}
-.graph{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:16px;display:inline-block;box-shadow:6px 6px 0 var(--accent);max-width:100%}
-.graph img{max-width:100%;height:auto;display:block}
+.graph{margin:0;width:min(100%,680px);background:#fff;border:2px solid var(--ink);border-radius:4px;padding:20px;box-shadow:6px 6px 0 var(--accent)}
+.graph img{width:100%;height:auto;display:block}
+.graph figcaption{margin-top:12px;font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem;color:var(--muted)}
 .plot{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
 .plot label{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:.95rem;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .plot input{accent-color:var(--accent);width:220px;max-width:100%}
@@ -84,7 +85,10 @@ footer{border-top:2px solid var(--ink);padding:28px 0 48px;color:var(--muted);fo
   <div class="hero">
     <h1>Notes from a mathematics grad student.</h1>
     <p class="lead">I'm studying Mathematics at University of Vienna. This is where I give little bits of my work and keep my path up to date.</p>
-    <div class="graph"><img src="images/diagram.svg" alt="The mmath I am currently thinking about:"></div>
+    <figure class="graph">
+      <img src="images/diagram.svg" alt="Commutative diagram: Y and Y′ include into Y ⊕ Y′, Z and Z′ into Z ⊕ Z′. The maps v, v′ and v ⊕ v′ go from the top row to the middle row, and ζ, ζ′ and (ζ, ζ′) map the middle row to C.">
+      <figcaption>The math I am currently thinking about</figcaption>
+    </figure>
 
     <div class="plot">
       <label>Drag to change the frequency of \(y=\sin(kx)\):
