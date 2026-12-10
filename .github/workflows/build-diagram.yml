@@ -19,12 +19,12 @@ jobs:
           root_file: graph.tex
           working_directory: diagrams
           extra_system_packages: poppler-utils
-          post_compile: "mkdir -p ../images && pdftocairo -svg graph.pdf ../images/graph.svg"
+          post_compile: "mkdir -p ../images && pdftocairo -svg graph.pdf ../images/diagram.svg"
 
       - name: Commit the result
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add images/graph.svg
+          git add images/diagram.svg
           git commit -m "Update diagram" || echo "No changes"
           git push
